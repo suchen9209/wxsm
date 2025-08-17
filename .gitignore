@@ -1,0 +1,24 @@
+# 微信开发者工具生成的文件
+.DS_Store
+node_modules/
+miniprogram_npm/
+.idea/
+.vscode/
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# 构建输出
+dist/
+build/
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

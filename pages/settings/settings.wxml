@@ -1,0 +1,152 @@
+<!--设置页面-->
+<view class="container">
+  <view class="header">
+    <text class="title">{{hasData ? '修改我的基本数据' : '设置我的基本数据'}}</text>
+    <text class="subtitle">{{hasData ? '修改您的个人数据，更新后永久保存' : '设置一次，永久保存，无需重复输入'}}</text>
+  </view>
+
+  <view class="form-section">
+    <!-- 基本信息 -->
+    <view class="section-title">基本信息</view>
+    
+    <view class="form-item">
+      <text class="label">年龄</text>
+      <input class="input" type="number" placeholder="请输入您的年龄" value="{{formData.age}}" bindinput="onAgeInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">性别</text>
+      <picker class="picker" range="{{genderOptions}}" value="{{formData.genderIndex}}" bindchange="onGenderChange">
+        <view class="picker-text">{{genderOptions[formData.genderIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">出生省份</text>
+      <picker class="picker" range="{{provinceOptions}}" value="{{formData.provinceIndex}}" bindchange="onProvinceChange">
+        <view class="picker-text">{{provinceOptions[formData.provinceIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">出生城市</text>
+      <picker class="picker" range="{{cityOptions}}" value="{{formData.cityIndex}}" bindchange="onCityChange">
+        <view class="picker-text">{{cityOptions[formData.cityIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 健康状况 -->
+    <view class="section-title">健康状况</view>
+    
+    <view class="form-item">
+      <text class="label">身高 (cm)</text>
+      <input class="input" type="digit" placeholder="请输入身高" value="{{formData.height}}" bindinput="onHeightInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">体重 (kg)</text>
+      <input class="input" type="digit" placeholder="请输入体重" value="{{formData.weight}}" bindinput="onWeightInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">血压状况</text>
+      <picker class="picker" range="{{bloodPressureOptions}}" value="{{formData.bloodPressureIndex}}" bindchange="onBloodPressureChange">
+        <view class="picker-text">{{bloodPressureOptions[formData.bloodPressureIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">慢性疾病</text>
+      <picker class="picker" range="{{diseaseOptions}}" value="{{formData.diseaseIndex}}" bindchange="onDiseaseChange">
+        <view class="picker-text">{{diseaseOptions[formData.diseaseIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 生活习惯 -->
+    <view class="section-title">生活习惯</view>
+    
+    <view class="form-item">
+      <text class="label">吸烟情况</text>
+      <picker class="picker" range="{{smokingOptions}}" value="{{formData.smokingIndex}}" bindchange="onSmokingChange">
+        <view class="picker-text">{{smokingOptions[formData.smokingIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">饮酒情况</text>
+      <picker class="picker" range="{{drinkingOptions}}" value="{{formData.drinkingIndex}}" bindchange="onDrinkingChange">
+        <view class="picker-text">{{drinkingOptions[formData.drinkingIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">运动频率</text>
+      <picker class="picker" range="{{exerciseOptions}}" value="{{formData.exerciseIndex}}" bindchange="onExerciseChange">
+        <view class="picker-text">{{exerciseOptions[formData.exerciseIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">睡眠质量</text>
+      <picker class="picker" range="{{sleepOptions}}" value="{{formData.sleepIndex}}" bindchange="onSleepChange">
+        <view class="picker-text">{{sleepOptions[formData.sleepIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 工作环境 -->
+    <view class="section-title">工作环境</view>
+    
+    <view class="form-item">
+      <text class="label">所属行业</text>
+      <picker class="picker" range="{{industryOptions}}" value="{{formData.industryIndex}}" bindchange="onIndustryChange">
+        <view class="picker-text">{{industryOptions[formData.industryIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">工作时间</text>
+      <picker class="picker" range="{{workTimeOptions}}" value="{{formData.workTimeIndex}}" bindchange="onWorkTimeChange">
+        <view class="picker-text">{{workTimeOptions[formData.workTimeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">加班情况</text>
+      <picker class="picker" range="{{overtimeOptions}}" value="{{formData.overtimeIndex}}" bindchange="onOvertimeChange">
+        <view class="picker-text">{{overtimeOptions[formData.overtimeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">工作压力</text>
+      <picker class="picker" range="{{workPressureOptions}}" value="{{formData.workPressureIndex}}" bindchange="onWorkPressureChange">
+        <view class="picker-text">{{workPressureOptions[formData.workPressureIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">工作环境</text>
+      <picker class="picker" range="{{workEnvironmentOptions}}" value="{{formData.workEnvironmentIndex}}" bindchange="onWorkEnvironmentChange">
+        <view class="picker-text">{{workEnvironmentOptions[formData.workEnvironmentIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button class="save-btn" bindtap="{{hasData ? 'updateSettings' : 'saveSettings'}}">
+      {{hasData ? '更新设置' : '保存设置'}}
+    </button>
+    <button class="clear-btn" bindtap="clearSettings">清除数据</button>
+  </view>
+
+  <view class="tips-section">
+    <text class="tips-title">💡 {{hasData ? '修改说明' : '设置说明'}}</text>
+    <view class="tips-list">
+      <text class="tip-item" wx:if="{{!hasData}}">• 设置完成后，每次进入会自动加载您的数据</text>
+      <text class="tip-item" wx:if="{{hasData}}">• 您的数据已保存，可以随时修改</text>
+      <text class="tip-item">• 数据保存在本地，保护您的隐私</text>
+      <text class="tip-item">• 可以随时修改或清除数据</text>
+      <text class="tip-item">• 建议定期更新数据以获得更准确的预估</text>
+    </view>
+  </view>
+</view>

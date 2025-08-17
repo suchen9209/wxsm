@@ -1,0 +1,19 @@
+// 恢复图标配置的app.json内容
+{
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/life-estimate/life-estimate",
+        "iconPath": "images/estimate.png",
+        "selectedIconPath": "images/estimate-active.png",
+        "text": "寿命预估"
+      },
+      {
+        "pagePath": "pages/life-improve/life-improve",
+        "iconPath": "images/improve.png",
+        "selectedIconPath": "images/improve-active.png",
+        "text": "寿命提升"
+      }
+    ]
+  }
+}

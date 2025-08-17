@@ -1,0 +1,277 @@
+/* 寿命预估页面样式 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.test-section {
+  background: #00ffff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.test-text {
+  color: #0a0a0a;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding: 40rpx 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  color: white;
+}
+
+.title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.form-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 30rpx 0 20rpx 0;
+  padding-left: 20rpx;
+  border-left: 8rpx solid #667eea;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 200rpx;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.input {
+  flex: 1;
+  height: 60rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: #f9f9f9;
+}
+
+.picker {
+  flex: 1;
+}
+
+.picker-text {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: #f9f9f9;
+  color: #333;
+}
+
+.button-section {
+  margin: 40rpx 0;
+}
+
+.calculate-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.calculate-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 10rpx rgba(102, 126, 234, 0.3);
+}
+
+.settings-btn {
+  width: 100%;
+  height: 60rpx;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  border: none;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 4rpx 15rpx rgba(76, 175, 80, 0.3);
+}
+
+.settings-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(76, 175, 80, 0.3);
+}
+
+.result-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.result-card {
+  text-align: center;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  color: white;
+  margin-bottom: 30rpx;
+}
+
+.result-title {
+  display: block;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.9;
+}
+
+.result-age-primary {
+  display: block;
+  font-size: 60rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  color: #fff;
+  text-shadow: 0 0 20rpx rgba(255, 255, 255, 0.5);
+}
+
+.result-age-secondary {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  color: #00ffff;
+  text-shadow: 0 0 15rpx rgba(0, 255, 255, 0.5);
+}
+
+.result-age-detail {
+  display: block;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.result-desc {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.result-location {
+  display: block;
+  font-size: 22rpx;
+  opacity: 0.7;
+  margin-top: 10rpx;
+  color: #00ffff;
+}
+
+.tips-section {
+  padding: 20rpx 0;
+}
+
+.tips-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.tips-list {
+  padding-left: 20rpx;
+}
+
+.tip-item {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 10rpx;
+}
+
+/* 保存结果按钮样式 */
+.save-result-section {
+  margin-top: 30rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.save-result-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 15rpx rgba(255, 107, 107, 0.4);
+  transition: all 0.3s ease;
+}
+
+.save-result-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 107, 0.4);
+}
+
+/* 寿命提升按钮样式 */
+.improve-section {
+  margin-top: 20rpx;
+}
+
+.improve-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+  color: white;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 15rpx rgba(156, 39, 176, 0.4);
+  transition: all 0.3s ease;
+}
+
+.improve-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(156, 39, 176, 0.4);
+}

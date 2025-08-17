@@ -1,0 +1,58 @@
+<!-- 活动历史页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">📊 活动历史记录</text>
+    <text class="page-subtitle">查看所有健康活动记录</text>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stats-item">
+        <text class="stats-number">{{activityHistory.length}}</text>
+        <text class="stats-label">总活动次数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{totalBenefitDisplay}}</text>
+        <text class="stats-label">累计寿命提升</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-section" wx:if="{{activityHistory.length > 0}}">
+    <view class="section-title">全部活动记录</view>
+    
+    <view class="history-list">
+      <view class="history-item" wx:for="{{activityHistory}}" wx:key="timestamp">
+        <view class="history-icon">{{item.icon}}</view>
+        <view class="history-content">
+          <text class="history-name">{{item.activity}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <view class="history-benefit-container">
+          <text class="history-benefit">+{{item.benefit}}</text>
+          <text class="history-benefit-desc">寿命增加</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{activityHistory.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-title">暂无活动记录</text>
+    <text class="empty-desc">开始记录你的健康活动吧！</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="action-btn export-btn" bindtap="exportHistory" wx:if="{{activityHistory.length > 0}}">
+      📤 导出记录
+    </button>
+    <button class="action-btn reset-btn" bindtap="resetHistory" wx:if="{{activityHistory.length > 0}}">
+      🗑️ 清空记录
+    </button>
+  </view>
+</view>

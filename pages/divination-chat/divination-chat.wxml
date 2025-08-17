@@ -1,0 +1,74 @@
+<!-- 占卜对话页面 -->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="chat-header">
+    <view class="header-left">
+      <text class="back-btn" bindtap="goBack">←</text>
+    </view>
+    <view class="header-center">
+      <text class="chat-title">{{methodInfo.name}}</text>
+      <text class="chat-subtitle">{{methodInfo.description}}</text>
+    </view>
+    <view class="header-right">
+      <text class="clear-btn" bindtap="clearChat">🗑️</text>
+    </view>
+  </view>
+
+  <!-- 对话内容区域 -->
+  <scroll-view class="chat-content" scroll-y="true" scroll-into-view="{{scrollToMessage}}">
+    <view class="message-list">
+      <!-- 欢迎消息 -->
+      <view class="message system-message" id="welcome">
+        <view class="message-content">
+          <text class="message-text">{{methodInfo.welcome}}</text>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view class="message user-message" wx:for="{{messages}}" wx:key="id" wx:if="{{item.type === 'user'}}" id="msg-{{item.id}}">
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+        <view class="message-time">{{item.time}}</view>
+      </view>
+
+      <!-- AI回复 -->
+      <view class="message ai-message" wx:for="{{messages}}" wx:key="id" wx:if="{{item.type === 'ai'}}" id="msg-{{item.id}}">
+        <view class="message-avatar">🔮</view>
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+        </view>
+        <view class="message-time">{{item.time}}</view>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="message ai-message" wx:if="{{isLoading}}">
+        <view class="message-avatar">🔮</view>
+        <view class="message-content">
+          <view class="loading-dots">
+            <text class="dot"></text>
+            <text class="dot"></text>
+            <text class="dot"></text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-container">
+      <textarea class="message-input" 
+                placeholder="请输入您的问题..." 
+                value="{{inputMessage}}"
+                bindinput="onInputChange"
+                bindconfirm="sendMessage"
+                maxlength="500"
+                cursor-spacing="20"
+                show-confirm-bar="false"></textarea>
+      <button class="send-btn" bindtap="sendMessage" disabled="{{!inputMessage || isLoading}}">
+        {{isLoading ? '发送中...' : '发送'}}
+      </button>
+    </view>
+  </view>
+</view>

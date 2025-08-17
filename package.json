@@ -1,0 +1,17 @@
+{
+  "name": "wxsm",
+  "version": "1.0.0",
+  "description": "微信小程序项目",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "微信小程序",
+    "miniprogram"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {},
+  "dependencies": {}
+}
