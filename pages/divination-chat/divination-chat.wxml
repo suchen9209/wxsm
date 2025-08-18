@@ -27,7 +27,7 @@
       <!-- 用户消息 -->
       <view class="message user-message" wx:for="{{messages}}" wx:key="id" wx:if="{{item.type === 'user'}}" id="msg-{{item.id}}">
         <view class="message-content">
-          <text class="message-text">{{item.content}}</text>
+          <text class="message-text" user-select>{{item.content}}</text>
         </view>
         <view class="message-time">{{item.time}}</view>
       </view>
@@ -35,8 +35,12 @@
       <!-- AI回复 -->
       <view class="message ai-message" wx:for="{{messages}}" wx:key="id" wx:if="{{item.type === 'ai'}}" id="msg-{{item.id}}">
         <view class="message-avatar">🔮</view>
-        <view class="message-content">
-          <text class="message-text">{{item.content}}</text>
+        <view class="message-content" data-message-id="{{item.id}}" bindlongpress="showMessageActions">
+          <text class="message-text" user-select>{{item.content}}</text>
+          <text class="typing-cursor" wx:if="{{item.isStreaming}}">|</text>
+          <view class="message-actions" wx:if="{{item.content && item.content.length > 100}}">
+            <text class="copy-btn" bindtap="copyMessage" data-content="{{item.content}}">📋 复制</text>
+          </view>
         </view>
         <view class="message-time">{{item.time}}</view>
       </view>

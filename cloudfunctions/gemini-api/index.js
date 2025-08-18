@@ -42,7 +42,7 @@ const DEEPSEEK_API_TOKEN = 'sk-2eb0fd62c25c4c8b800d7312a8720227'
 
 // 云函数入口函数
 exports.main = async (event, context) => {
-  console.log('🔥 云函数被调用(DEEPSEEK VERSION 2024-08-17)，事件数据:', event)
+  console.log('🔥 云函数被调用(DEEPSEEK-TIMEOUT VERSION 2024-08-17)，事件数据:', event)
   console.log('🔥 请求类型:', event.type)
   
   const { type, data } = event
@@ -591,9 +591,16 @@ async function callRealDeepSeekAPI(method, userMessage, userInfo) {
     console.log('发送给DeepSeek的prompt长度:', prompt.length)
     console.log('prompt前100字符:', prompt.substring(0, 100))
     
-    // 调用DeepSeek API
+    // 调用DeepSeek API，带超时控制
     console.log('🔥 开始调用DeepSeek API...')
-    const response = await fetch(DEEPSEEK_API_URL, {
+    
+    // 创建一个超时Promise
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error('API调用超时，使用备用回复')), 8000) // 8秒超时
+    })
+    
+    // API调用Promise
+    const apiPromise = fetch(DEEPSEEK_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -611,6 +618,9 @@ async function callRealDeepSeekAPI(method, userMessage, userInfo) {
         max_tokens: 1000
       })
     })
+    
+    // 使用Promise.race竞速，哪个先完成用哪个
+    const response = await Promise.race([apiPromise, timeoutPromise])
     
     console.log('🔥 DeepSeek API响应状态:', response.status)
     
@@ -754,8 +764,12 @@ async function callRealDeepSeekHealthAPI(activity, userInfo) {
 
     console.log('发送给DeepSeek的健康分析prompt:', prompt)
     
-    // 调用DeepSeek API
-    const response = await fetch(DEEPSEEK_API_URL, {
+    // 调用DeepSeek API，带超时控制
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error('健康分析API调用超时')), 6000) // 6秒超时
+    })
+    
+    const apiPromise = fetch(DEEPSEEK_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -773,6 +787,8 @@ async function callRealDeepSeekHealthAPI(activity, userInfo) {
         max_tokens: 500
       })
     })
+    
+    const response = await Promise.race([apiPromise, timeoutPromise])
     
     if (!response.ok) {
       throw new Error(`DeepSeek API请求失败: ${response.status} ${response.statusText}`)
