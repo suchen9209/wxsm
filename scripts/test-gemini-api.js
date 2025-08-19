@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * 测试Gemini API连接
  */

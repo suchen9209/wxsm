@@ -55,7 +55,7 @@ async function analyzeHealthActivity(activity, userData) {
 请以JSON格式返回结果：
 {
   "activity": "活动名称",
-  "benefit": "寿命增加时间（如：15分钟）",
+  "benefit": "健康收益时间（如：15分钟）",
   "benefitValue": 0.0104,
   "explanation": "科学解释",
   "suggestions": ["建议1", "建议2", "建议3"],
@@ -84,46 +84,27 @@ async function analyzeHealthActivity(activity, userData) {
 }
 
 /**
- * 易经占卜
+ * 获取健康建议
  */
-async function performDivination(userData, question = '') {
-  const currentTime = new Date()
-  const hour = currentTime.getHours()
-  const timeOfDay = hour < 6 ? '深夜' : hour < 12 ? '上午' : hour < 18 ? '下午' : '晚上'
-
+async function getHealthAdvice(userData) {
   const prompt = `
-你是一个精通易经的占卜师，请为用户进行健康相关的占卜。
+你是一个专业的健康顾问，请为用户提供个性化的健康建议。
 
 用户信息：
 - 年龄：${userData.age}岁
 - 性别：${userData.genderIndex === 0 ? '男' : '女'}
-- 当前时间：${timeOfDay}（${hour}点）
+- 身高：${userData.height}cm
+- 体重：${userData.weight}kg
+- 运动习惯：${userData.exerciseIndex || 0}级
+- 睡眠质量：${userData.sleepIndex || 0}级
 
-用户关注点：${question || '健康养生'}
-
-请以JSON格式返回结果：
+请以JSON格式返回个性化健康建议：
 {
-  "hexagram": {
-    "name": "卦名",
-    "symbol": "卦象符号",
-    "meaning": "卦象含义",
-    "healthAdvice": "健康建议",
-    "timing": "最佳时间",
-    "activities": ["推荐活动1", "推荐活动2"],
-    "considerations": ["注意事项1", "注意事项2"]
-  },
-  "timeAdvice": "基于当前时间的建议",
-  "urgency": "宜/忌",
-  "currentTime": "当前时间",
   "generalAdvice": ["一般建议1", "一般建议2"],
-  "luckyActivities": [
-    {
-      "name": "活动名称",
-      "time": "建议时间",
-      "benefit": "健康益处"
-    }
-  ],
-  "warnings": ["警告1", "警告2"]
+  "exerciseAdvice": "运动建议",
+  "dietAdvice": "饮食建议",
+  "sleepAdvice": "睡眠建议",
+  "preventionAdvice": "预防建议"
 }
 `
 
@@ -131,78 +112,35 @@ async function performDivination(userData, question = '') {
     const result = await callGeminiAPI(prompt)
     return JSON.parse(result)
   } catch (error) {
-    console.error('易经占卜失败:', error)
-    return getDefaultDivinationResult(userData, timeOfDay)
+    console.error('健康建议获取失败:', error)
+    return getDefaultHealthAdvice(userData)
   }
 }
 
 /**
- * 获取默认占卜结果
+ * 获取默认健康建议
  */
-function getDefaultDivinationResult(userData, timeOfDay) {
-  const hexagrams = [
-    {
-      name: '乾卦',
-      symbol: '☰',
-      meaning: '天行健，君子以自强不息',
-      healthAdvice: '适合进行高强度运动，增强体质',
-      timing: '早晨6-8点，阳气最盛',
-      activities: ['跑步', '健身', '户外活动'],
-      considerations: ['循序渐进', '注意安全', '保持坚持']
-    },
-    {
-      name: '坤卦',
-      symbol: '☷',
-      meaning: '地势坤，君子以厚德载物',
-      healthAdvice: '适合温和的养生活动，静心调养',
-      timing: '傍晚6-8点，阴气渐起',
-      activities: ['瑜伽', '冥想', '散步'],
-      considerations: ['保持耐心', '循序渐进', '注意休息']
-    }
-  ]
-
-  const randomHexagram = hexagrams[Math.floor(Math.random() * hexagrams.length)]
+function getDefaultHealthAdvice(userData) {
+  const age = userData.age || 30
+  const gender = userData.genderIndex === 0 ? '男性' : '女性'
   
-  let timeAdvice = ''
-  let urgency = '宜'
-  
-  if (timeOfDay === '上午') {
-    timeAdvice = '早晨是阳气上升的时候，适合进行积极的活动'
-  } else if (timeOfDay === '下午') {
-    timeAdvice = '下午是阳气最盛的时候，适合进行强度较大的活动'
-  } else if (timeOfDay === '晚上') {
-    timeAdvice = '傍晚是阴阳交替的时候，适合进行温和的活动'
-  } else {
-    timeAdvice = '夜晚是阴气最盛的时候，适合进行静养活动'
-    urgency = '忌'
-  }
-
   return {
-    hexagram: randomHexagram,
-    timeAdvice: timeAdvice,
-    urgency: urgency,
-    currentTime: new Date().toLocaleString(),
     generalAdvice: [
       '保持规律的作息时间，早睡早起',
       '饮食要均衡，多吃蔬菜水果',
-      '适量运动，增强体质'
+      '适量运动，增强体质',
+      '定期体检，关注健康指标'
     ],
-    luckyActivities: [
-      {
-        name: '晨跑',
-        time: '6:00-8:00',
-        benefit: '提升阳气，增强体质'
-      },
-      {
-        name: '冥想',
-        time: '20:00-22:00',
-        benefit: '静心养神，改善睡眠'
-      }
-    ],
-    warnings: [
-      '避免过度劳累，注意休息',
-      '不要暴饮暴食，保持饮食规律'
-    ]
+    exerciseAdvice: age < 40 ? 
+      '建议每周进行3-5次中等强度运动，如跑步、游泳、健身等' :
+      '建议选择低冲击运动，如散步、瑜伽、太极等，避免剧烈运动',
+    dietAdvice: gender === '男性' ?
+      '注意控制热量摄入，多吃蛋白质丰富的食物，少吃高脂肪食物' :
+      '注意补充钙质和铁质，多吃新鲜蔬果，控制糖分摄入',
+    sleepAdvice: '每晚保证7-9小时充足睡眠，睡前避免使用电子设备',
+    preventionAdvice: age > 40 ?
+      '定期检查血压、血糖、血脂，预防慢性疾病' :
+      '养成良好生活习惯，预防亚健康状态'
   }
 }
 
@@ -230,7 +168,7 @@ function getAPIKey() {
 module.exports = {
   callGeminiAPI,
   analyzeHealthActivity,
-  performDivination,
+  getHealthAdvice,
   isAPIKeyValid,
   setAPIKey,
   getAPIKey

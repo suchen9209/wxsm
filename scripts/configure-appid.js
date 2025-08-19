@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * AppID配置脚本
  * 使用方法: node scripts/configure-appid.js <你的AppID>

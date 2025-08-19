@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * 测试life-improve页面修复
  */

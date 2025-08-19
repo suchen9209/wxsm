@@ -3,8 +3,6 @@
     "pages/life-estimate/life-estimate",
     "pages/life-improve/life-improve",
     "pages/activity-history/activity-history",
-    "pages/divination-result/divination-result",
-    "pages/divination-chat/divination-chat",
     "pages/settings/settings",
     "pages/index/index",
     "pages/logs/logs"
@@ -12,7 +10,7 @@
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "寿命预估助手",
+    "navigationBarTitleText": "健康管理助手",
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
@@ -23,11 +21,11 @@
     "list": [
       {
         "pagePath": "pages/life-estimate/life-estimate",
-        "text": "🌌 寿命预估"
+        "text": "🌌 健康评估"
       },
       {
         "pagePath": "pages/life-improve/life-improve",
-        "text": "⚡ 寿命提升"
+        "text": "⚡ 健康提升"
       }
     ]
   },

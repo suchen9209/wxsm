@@ -1,4 +1,4 @@
-<!-- 寿命提升页面 - 单界面倒计时设计 -->
+<!-- 健康提升页面 -->
 <view class="container">
   <!-- 左侧功能按钮 -->
   <view class="sidebar">
@@ -16,78 +16,48 @@
     </view>
   </view>
 
-  <!-- 占卜按钮区域 -->
-  <view class="divination-buttons">
-    <view class="divination-btn" bindtap="openDivinationChat" data-method="bazi">
-      <text class="divination-icon">📅</text>
-      <text class="divination-name">四柱八字</text>
-      <text class="divination-desc">人生格局，长期运势</text>
-    </view>
-    <view class="divination-btn" bindtap="openDivinationChat" data-method="ziwei">
-      <text class="divination-icon">⭐</text>
-      <text class="divination-name">紫微斗数</text>
-      <text class="divination-desc">人生阶段，宫位解读</text>
-    </view>
-    <view class="divination-btn" bindtap="openDivinationChat" data-method="liuyao">
-      <text class="divination-icon">🧮</text>
-      <text class="divination-name">六爻占卜</text>
-      <text class="divination-desc">短期预测，具体问题</text>
-    </view>
-    <view class="divination-btn" bindtap="openDivinationChat" data-method="meihua">
-      <text class="divination-icon">🌓</text>
-      <text class="divination-name">梅花易数</text>
-      <text class="divination-desc">快速占卜，临时决策</text>
-    </view>
-  </view>
-
   <!-- 主内容区域 -->
   <view class="main-content">
-    <!-- 核心倒计时区域 -->
-    <view class="countdown-section">
-      <view class="countdown-card">
-        <text class="countdown-title">当前剩余寿命</text>
-        <view class="countdown-display">
-          <text class="countdown-primary">{{remainingTimeDisplay.primary}}</text>
-          <text class="countdown-secondary" wx:if="{{remainingTimeDisplay.secondary}}">{{remainingTimeDisplay.secondary}}</text>
-        </view>
-        <text class="countdown-desc">{{remainingTimeDisplay.desc}}</text>
-        <view class="countdown-actions">
-          <button class="manual-set-btn" bindtap="showManualSetDialog">手动设置</button>
-          <button class="clear-manual-btn" bindtap="clearManualSetting" wx:if="{{hasManualSetting}}">清除设置</button>
-        </view>
-      </view>
+    
+    <!-- 剩余时间显示 -->
+    <view class="time-display">
+      <view class="time-primary">{{remainingTimeDisplay.primary}}</view>
+      <view class="time-secondary">{{remainingTimeDisplay.secondary}}</view>
+      <view class="time-detail">{{remainingTimeDisplay.detail}}</view>
     </view>
 
-    <!-- 累计提升效果 -->
-    <view class="total-benefit-section" wx:if="{{totalBenefit > 0}}">
-      <view class="total-benefit-card">
-        <text class="total-benefit-title">🎯 累计提升 +{{totalBenefitDisplay}}</text>
-        <text class="total-benefit-count">{{activityHistory.length}}次活动</text>
-      </view>
+    <!-- 健康收益显示 -->
+    <view class="benefit-display" wx:if="{{totalBenefit > 0}}">
+      <text class="benefit-label">已获得健康收益</text>
+      <text class="benefit-value">{{totalBenefitDisplay}}</text>
     </view>
 
     <!-- 快速活动选择 -->
-    <view class="quick-actions-section">
-      <scroll-view class="quick-actions-scroll" scroll-x="true" show-scrollbar="false">
-        <view class="quick-actions-container">
-          <view class="quick-action-item" wx:for="{{quickActivities}}" wx:key="id" bindtap="selectQuickActivity" data-activity="{{item}}">
-            <text class="quick-action-icon">{{item.icon}}</text>
-            <text class="quick-action-name">{{item.name}}</text>
-          </view>
+    <view class="quick-activities">
+      <text class="section-title">快速选择活动</text>
+      <view class="quick-grid">
+        <view class="quick-item" wx:for="{{quickActivities}}" wx:key="id" 
+              bindtap="selectQuickActivity" data-activity="{{item.name}}">
+          <text class="quick-icon">{{item.icon}}</text>
+          <text class="quick-name">{{item.name}}</text>
         </view>
-      </scroll-view>
+      </view>
     </view>
 
     <!-- 自定义活动输入 -->
-    <view class="custom-input-section">
-      <view class="input-group">
-        <textarea class="activity-input" 
-                  placeholder="描述您的健康活动..." 
-                  value="{{customActivity}}"
-                  bindinput="onCustomActivityInput"
-                  maxlength="30"
-                  auto-height></textarea>
-        <button class="analyze-btn" bindtap="analyzeActivity" disabled="{{!customActivity}}">
+    <view class="custom-input">
+      <text class="section-title">自定义健康活动</text>
+      <view class="input-row">
+        <input class="activity-input" 
+               placeholder="输入您完成的健康活动..."
+               value="{{customActivity}}"
+               bindinput="onInputActivity"
+               confirm-type="done"
+               bindconfirm="analyzeActivity" />
+        <button class="analyze-btn" 
+                bindtap="analyzeActivity" 
+                disabled="{{analyzing || !customActivity}}"
+                loading="{{analyzing}}">
           {{analyzing ? '分析中...' : '分析'}}
         </button>
       </view>
@@ -95,23 +65,67 @@
 
     <!-- 分析结果 -->
     <view class="analysis-result" wx:if="{{analysisResult}}">
-      <view class="analysis-card">
-        <text class="analysis-title">{{analysisResult.activity}}</text>
-        <text class="analysis-benefit">+{{analysisResult.benefit}}</text>
-        <button class="save-btn" bindtap="saveActivity">记录</button>
+      <view class="result-header">
+        <text class="result-title">健康收益分析</text>
+        <text class="result-benefit">+{{analysisResult.benefitDisplay}}</text>
       </view>
+      <text class="result-explanation">{{analysisResult.explanation}}</text>
+      
+      <view class="result-details">
+        <view class="detail-section">
+          <text class="detail-title">建议：</text>
+          <text class="detail-content">{{analysisResult.suggestions.join('、')}}</text>
+        </view>
+        <view class="detail-section">
+          <text class="detail-title">频率：</text>
+          <text class="detail-content">{{analysisResult.frequency}}</text>
+        </view>
+        <view class="detail-section">
+          <text class="detail-title">注意事项：</text>
+          <text class="detail-content">{{analysisResult.precautions.join('、')}}</text>
+        </view>
+      </view>
+
+      <button class="confirm-btn" bindtap="confirmActivity">
+        确认完成活动
+      </button>
     </view>
 
     <!-- 最近活动 -->
-    <view class="recent-activities" wx:if="{{activityHistory.length > 0}}">
-      <view class="recent-list">
-        <view class="recent-item" wx:for="{{recentActivities}}" wx:key="timestamp">
-          <text class="recent-icon">{{item.icon}}</text>
-          <text class="recent-name">{{item.activity}}</text>
-          <text class="recent-benefit">+{{item.benefit}}</text>
+    <view class="recent-activities" wx:if="{{recentActivities.length > 0}}">
+      <text class="section-title">最近活动</text>
+      <view class="activity-list">
+        <view class="activity-item" wx:for="{{recentActivities}}" wx:key="id">
+          <view class="activity-info">
+            <text class="activity-name">{{item.name}}</text>
+            <text class="activity-date">{{item.date}}</text>
+          </view>
+          <text class="activity-benefit">+{{item.benefitDisplay}}</text>
         </view>
       </view>
     </view>
+
+    <!-- 健康活动推荐 -->
+    <view class="health-recommendations">
+      <text class="section-title">健康活动推荐</text>
+      <view class="recommendation-list">
+        <view class="recommendation-item" wx:for="{{healthActivities}}" wx:key="id">
+          <text class="rec-icon">{{item.icon}}</text>
+          <view class="rec-content">
+            <text class="rec-name">{{item.name}}</text>
+            <text class="rec-description">{{item.description}}</text>
+            <text class="rec-benefit">益处：{{item.benefit}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部导航 -->
+    <view class="bottom-nav">
+      <button class="nav-btn secondary" bindtap="goToEstimate">
+        返回评估
+      </button>
+    </view>
+    
   </view>
 </view>
-

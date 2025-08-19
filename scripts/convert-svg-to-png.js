@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * SVG转PNG转换脚本
  * 需要安装ImageMagick: brew install imagemagick

@@ -1,5 +1,3 @@
-#!/usr/bin/env node
-
 /**
  * 微信小程序项目初始化脚本
  * 使用方法: node scripts/setup.js
