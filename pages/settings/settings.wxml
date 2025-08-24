@@ -139,6 +139,17 @@
     <button class="clear-btn" bindtap="clearSettings">清除数据</button>
   </view>
 
+  <!-- 数据管理区域 -->
+  <view class="data-management" wx:if="{{hasData}}">
+    <text class="section-title">数据管理</text>
+    <view class="management-actions">
+      <button class="clear-btn" bindtap="clearAllData">
+        🗑️ 清除所有数据
+      </button>
+      <text class="clear-desc">清除所有保存的个人数据，重新开始设置</text>
+    </view>
+  </view>
+
   <view class="tips-section">
     <text class="tips-title">💡 {{hasData ? '修改说明' : '设置说明'}}</text>
     <view class="tips-list">

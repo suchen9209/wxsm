@@ -89,11 +89,11 @@ Page({
     if (backupData && !currentData) {
       // 恢复备份数据
       wx.setStorageSync('userBasicData', backupData)
-      console.log('📦 从备份恢复数据')
+
     } else if (currentData) {
       // 创建备份
       wx.setStorageSync('userBasicDataBackup', currentData)
-      console.log('📦 创建数据备份')
+
     }
   },
 
@@ -260,7 +260,65 @@ Page({
     }, 1500)
   },
 
-  // 清除数据
+  // 清除所有数据（新增）
+  clearAllData() {
+    wx.showModal({
+      title: '⚠️ 清除所有数据',
+      content: '这将清除所有保存的数据，包括：\n• 个人基本信息\n• 健康活动记录\n• 寿命评估数据\n\n确定继续吗？',
+      confirmColor: '#ff4444',
+      success: (res) => {
+        if (res.confirm) {
+          // 清除所有相关数据
+          wx.removeStorageSync('userBasicData')
+          wx.removeStorageSync('activityHistory')
+          wx.removeStorageSync('lifeEstimate')
+          wx.removeStorageSync('userSettings')
+          wx.removeStorageSync('hasCompletedEstimate')
+          wx.removeStorageSync('lastCalculationTime')
+          
+          // 重置表单
+          this.setData({
+            hasData: false,
+            formData: {
+              age: '',
+              genderIndex: 0,
+              provinceIndex: 0,
+              cityIndex: 0,
+              height: '',
+              weight: '',
+              bloodPressureIndex: 0,
+              diseaseIndex: 0,
+              smokingIndex: 0,
+              drinkingIndex: 0,
+              exerciseIndex: 2,
+              sleepIndex: 2,
+              industryIndex: 0,
+              workTimeIndex: 1,
+              overtimeIndex: 1,
+              workPressureIndex: 1,
+              workEnvironmentIndex: 0
+            }
+          })
+          
+          wx.showToast({
+            title: '数据已清除',
+            icon: 'success',
+            duration: 2000,
+            success: () => {
+              // 延迟返回首页，让用户看到新用户体验
+              setTimeout(() => {
+                wx.switchTab({
+                  url: '/pages/index/index'
+                })
+              }, 1500)
+            }
+          })
+        }
+      }
+    })
+  },
+
+  // 清除数据（原有功能）
   clearSettings() {
     wx.showModal({
       title: '确认清除',

@@ -21,9 +21,37 @@
     
     <!-- 剩余时间显示 -->
     <view class="time-display">
-      <view class="time-primary">{{remainingTimeDisplay.primary}}</view>
-      <view class="time-secondary">{{remainingTimeDisplay.secondary}}</view>
-      <view class="time-detail">{{remainingTimeDisplay.detail}}</view>
+      <!-- 实时倒计时显示 -->
+      <view class="countdown-time">
+        <view class="countdown-row">
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.years}}</text>
+            <text class="countdown-unit">年</text>
+          </view>
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.months}}</text>
+            <text class="countdown-unit">月</text>
+          </view>
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.days}}</text>
+            <text class="countdown-unit">天</text>
+          </view>
+        </view>
+        <view class="countdown-row">
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.hours}}</text>
+            <text class="countdown-unit">时</text>
+          </view>
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.minutes}}</text>
+            <text class="countdown-unit">分</text>
+          </view>
+          <view class="countdown-item">
+            <text class="countdown-value">{{countdown.seconds}}</text>
+            <text class="countdown-unit">秒</text>
+          </view>
+        </view>
+      </view>
     </view>
 
     <!-- 健康收益显示 -->
@@ -94,13 +122,14 @@
     <!-- 最近活动 -->
     <view class="recent-activities" wx:if="{{recentActivities.length > 0}}">
       <text class="section-title">最近活动</text>
-      <view class="activity-list">
-        <view class="activity-item" wx:for="{{recentActivities}}" wx:key="id">
-          <view class="activity-info">
-            <text class="activity-name">{{item.name}}</text>
-            <text class="activity-date">{{item.date}}</text>
+      <view class="recent-list">
+        <view class="recent-item" wx:for="{{recentActivities}}" wx:key="index">
+          <text class="recent-icon">🏃</text>
+          <view class="recent-content">
+            <text class="recent-name">{{item.activity}}</text>
+            <text class="recent-time">{{item.time}}</text>
           </view>
-          <text class="activity-benefit">+{{item.benefitDisplay}}</text>
+          <text class="recent-benefit">+{{item.benefitDisplay}}</text>
         </view>
       </view>
     </view>

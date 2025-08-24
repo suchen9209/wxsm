@@ -1,9 +1,6 @@
 <!--寿命预估页面-->
 <view class="container">
-  <!-- 测试区域 -->
-  <view class="test-section" wx:if="{{true}}">
-    <text class="test-text">✅ 寿命预估页面加载成功</text>
-  </view>
+
 
   <view class="header">
     <text class="title">寿命预估计算器</text>

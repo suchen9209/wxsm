@@ -145,6 +145,74 @@
   margin-bottom: 10rpx;
 }
 
+/* 时间显示区域 */
+.time-display {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 12rpx;
+  padding: 25rpx 20rpx;
+  margin-bottom: 15rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: visible;
+  z-index: 10;
+}
+
+/* 实时倒计时显示 */
+.countdown-time {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80rpx;
+  padding: 8rpx 4rpx;
+}
+
+.countdown-value {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #4a5fba;
+  display: block;
+  margin-bottom: 6rpx;
+  text-shadow: 0 2rpx 4rpx rgba(74, 95, 186, 0.5);
+  animation: countdownPulse 2s infinite;
+  line-height: 1.2;
+}
+
+@keyframes countdownPulse {
+  0% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.countdown-unit {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
 .countdown-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
   border-radius: 12rpx;
@@ -186,13 +254,11 @@
 .countdown-primary {
   font-size: 42rpx;
   font-weight: bold;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #667eea;
   display: block;
   margin-bottom: 4rpx;
   text-shadow: 0 2rpx 4rpx rgba(102, 126, 234, 0.4);
+  animation: countdownPulse 2s infinite;
   position: relative;
   z-index: 1;
 }
@@ -474,9 +540,130 @@
   min-width: 50rpx;
 }
 
+/* 通用标题样式 */
+.section-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 12rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 快速活动选择 */
+.quick-activities {
+  margin-bottom: 15rpx;
+}
+
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.quick-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8rpx;
+  padding: 10rpx 8rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  min-width: 80rpx;
+  max-width: 120rpx;
+  flex: 1;
+}
+
+.quick-item:active {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(0.95);
+}
+
+.quick-icon {
+  font-size: 24rpx;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.quick-name {
+  font-size: 18rpx;
+  color: #333;
+  display: block;
+  font-weight: 500;
+}
+
+/* 自定义输入 */
+.custom-input {
+  margin-bottom: 15rpx;
+}
+
+.input-row {
+  display: flex;
+  gap: 8rpx;
+  align-items: flex-end;
+}
+
+/* 分析结果 */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.result-title {
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.result-benefit {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.result-explanation {
+  font-size: 20rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 15rpx;
+}
+
+.result-details {
+  margin-bottom: 20rpx;
+}
+
+.detail-section {
+  margin-bottom: 10rpx;
+}
+
+.detail-title {
+  font-size: 18rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-content {
+  font-size: 18rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 12rpx 20rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+  width: 100%;
+}
+
 /* 最近活动 */
 .recent-activities {
-  margin-bottom: 8rpx;
+  margin-bottom: 15rpx;
 }
 
 .recent-list {
@@ -488,7 +675,7 @@
 .recent-item {
   display: flex;
   align-items: center;
-  padding: 10rpx;
+  padding: 12rpx;
   border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 }
 
@@ -497,20 +684,108 @@
 }
 
 .recent-icon {
-  font-size: 20rpx;
-  margin-right: 8rpx;
-  width: 25rpx;
+  font-size: 24rpx;
+  margin-right: 10rpx;
+  width: 30rpx;
   text-align: center;
 }
 
-.recent-name {
-  font-size: 18rpx;
-  color: #333;
+.recent-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.recent-name {
+  font-size: 20rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.recent-time {
+  font-size: 16rpx;
+  color: #999;
 }
 
 .recent-benefit {
-  font-size: 16rpx;
+  font-size: 18rpx;
   color: #28a745;
   font-weight: bold;
+}
+
+/* 健康活动推荐 */
+.health-recommendations {
+  margin-bottom: 15rpx;
+}
+
+.recommendation-list {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-item:last-child {
+  border-bottom: none;
+}
+
+.rec-icon {
+  font-size: 24rpx;
+  margin-right: 10rpx;
+  width: 30rpx;
+  text-align: center;
+  margin-top: 2rpx;
+}
+
+.rec-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.rec-name {
+  font-size: 20rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.rec-description {
+  font-size: 18rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.rec-benefit {
+  font-size: 16rpx;
+  color: #28a745;
+  font-weight: 500;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  margin-top: 20rpx;
+  padding: 15rpx 0;
+  text-align: center;
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 12rpx 30rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+.nav-btn.secondary {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
 }

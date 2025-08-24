@@ -5,19 +5,7 @@
   min-height: 100vh;
 }
 
-.test-section {
-  background: #00ffff;
-  padding: 20rpx;
-  border-radius: 10rpx;
-  margin-bottom: 20rpx;
-  text-align: center;
-}
 
-.test-text {
-  color: #0a0a0a;
-  font-size: 28rpx;
-  font-weight: bold;
-}
 
 .header {
   text-align: center;

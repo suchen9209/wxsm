@@ -1,19 +1,490 @@
-/**index.wxss**/
-.userinfo {
+/* 健康管理助手首页样式 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* 新用户欢迎界面 */
+.welcome-section {
+  padding: 30rpx 0;
+}
+
+.welcome-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.welcome-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 15rpx;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.welcome-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 产品介绍区域 */
+.product-intro {
+  margin-bottom: 40rpx;
+  padding: 0 10rpx;
+}
+
+.intro-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.intro-header {
+  text-align: center;
+  margin-bottom: 25rpx;
+}
+
+.intro-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.intro-content {
+  color: #333;
+}
+
+.intro-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 25rpx;
+  text-align: center;
+}
+
+.feature-list {
+  margin-bottom: 25rpx;
+}
+
+.feature-item {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  color: #aaa;
+  margin-bottom: 15rpx;
+  padding: 8rpx 0;
 }
 
-.userinfo-avatar {
-  overflow: hidden;
-  width: 128rpx;
-  height: 128rpx;
-  margin: 20rpx;
-  border-radius: 50%;
+.feature-item:last-child {
+  margin-bottom: 0;
 }
 
-.usermotto {
-  margin-top: 200px;
+.feature-icon {
+  font-size: 28rpx;
+  margin-right: 15rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.feature-text {
+  font-size: 24rpx;
+  color: #666;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.data-source {
+  text-align: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.source-text {
+  font-size: 22rpx;
+  color: #999;
+  font-style: italic;
+}
+
+.setup-options {
+  padding: 0 10rpx;
+}
+
+.setup-title {
+  font-size: 32rpx;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  display: block;
+  margin-bottom: 40rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.option-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.option-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+}
+
+.option-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.option-desc {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.option-arrow {
+  font-size: 32rpx;
+  color: #999;
+  font-weight: bold;
+}
+
+/* 手动设置界面 */
+.manual-setup {
+  padding: 20rpx 0;
+}
+
+.setup-header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.setup-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 15rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.setup-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.time-inputs {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.input-group:last-child {
+  margin-bottom: 0;
+}
+
+.input-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  width: 60rpx;
+  margin-right: 20rpx;
+}
+
+.time-input {
+  flex: 1;
+  background: #f8f9fa;
+  border: 2rpx solid #e9ecef;
+  border-radius: 8rpx;
+  padding: 20rpx 15rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.time-input:focus {
+  border-color: #667eea;
+  background: white;
+}
+
+.preview-section {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.preview-title {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.preview-time {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #667eea;
+  display: block;
+}
+
+.setup-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 10rpx;
+}
+
+.action-btn {
+  flex: 1;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  box-shadow: 0 8rpx 25rpx rgba(40, 167, 69, 0.4);
+}
+
+.action-btn.primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(40, 167, 69, 0.6);
+}
+
+.action-btn.primary:disabled {
+  background: #ccc;
+  color: #999;
+  box-shadow: none;
+}
+
+.action-btn.secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: #666;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.secondary:active {
+  transform: scale(0.98);
+  background: white;
+}
+
+/* 重置数据区域 */
+.reset-section {
+  margin-top: 30rpx;
+  padding: 20rpx 10rpx;
+  text-align: center;
+}
+
+.reset-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 50rpx;
+  padding: 15rpx 30rpx;
+  font-size: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* 应用标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.app-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 15rpx;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.app-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  line-height: 1.4;
+}
+
+/* 应用描述 */
+.app-description {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.description-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+  display: block;
+}
+
+/* 功能卡片区域 */
+.feature-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.feature-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+}
+
+.card-icon {
+  font-size: 48rpx;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.card-desc {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.4;
+  display: block;
+}
+
+/* 介绍区域 */
+.intro-section {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.intro-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.intro-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 快速开始区域 */
+.quick-start {
+  text-align: center;
+}
+
+.start-title {
+  font-size: 28rpx;
+  color: white;
+  display: block;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 25rpx rgba(40, 167, 69, 0.4);
+  transition: all 0.3s ease;
+}
+
+.start-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(40, 167, 69, 0.6);
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .app-title {
+    font-size: 42rpx;
+  }
+  
+  .feature-cards {
+    gap: 15rpx;
+  }
+  
+  .feature-card {
+    padding: 25rpx 15rpx;
+  }
+  
+  .card-title {
+    font-size: 26rpx;
+  }
+  
+  .card-desc {
+    font-size: 20rpx;
+  }
 }

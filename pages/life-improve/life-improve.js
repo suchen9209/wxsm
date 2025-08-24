@@ -50,10 +50,25 @@ Page({
     totalBenefitDisplay: '',
     
     // 手动设置状态
-    hasManualSetting: false
+    hasManualSetting: false,
+    
+    // 倒计时显示
+    countdown: {
+      years: 0,
+      months: 0,
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0
+    }
   },
 
   onLoad(options) {
+    // 先检查数据，如果无效就不继续初始化
+    if (!this.checkUserDataAndRedirect()) {
+      return
+    }
+    
     // 如果有传递的寿命数据，使用传递的数据
     if (options.remainingData) {
       try {
@@ -73,19 +88,215 @@ Page({
   },
 
   onShow() {
+    // 检查数据状态，但不要在onShow时弹窗，避免干扰用户
+    const userData = wx.getStorageSync('userBasicData')
+    const tempLifeData = wx.getStorageSync('tempLifeData')
+    
+    const hasValidData = tempLifeData || (userData && (
+      (userData.setupType === 'manual' && userData.manualTime) ||
+      (userData.age && userData.setupType !== 'manual')
+    ))
+    
+    if (!hasValidData) {
+      wx.switchTab({
+        url: '/pages/index/index'
+      })
+      return
+    }
+    
     // 页面显示时刷新数据
     this.loadActivityHistory()
+    // 恢复倒计时
+    if (!this.endTime) {
+      this.loadLifeData() // 如果没有倒计时数据，重新加载
+    } else {
+      this.startCountdown() // 如果有倒计时数据，直接启动
+    }
+  },
+
+  // 检查用户数据并重定向
+  checkUserDataAndRedirect() {
+    const userData = wx.getStorageSync('userBasicData')
+    const tempLifeData = wx.getStorageSync('tempLifeData') // 检查临时数据
+    
+    // 检查是否有有效的时间数据（包括临时数据）
+    const hasValidData = tempLifeData || (userData && (
+      (userData.setupType === 'manual' && userData.manualTime) ||
+      (userData.age && userData.setupType !== 'manual')
+    ))
+    
+    if (!hasValidData) {
+      wx.showModal({
+        title: '需要设置剩余时间',
+        content: '请先设置您的剩余生命时间，才能使用健康提升功能',
+        showCancel: false,
+        confirmText: '去设置',
+        success: () => {
+          wx.switchTab({
+            url: '/pages/index/index'
+          })
+        }
+      })
+      return false
+    }
+    
+    return true
   },
 
   // 加载寿命数据
   loadLifeData() {
-    const userData = wx.getStorageSync('userBasicData')
-    if (userData) {
-      const lifeData = lifeCalculator.calculateLife(userData)
+    // 首先检查是否有临时数据（从评估页面传递过来的）
+    const tempLifeData = wx.getStorageSync('tempLifeData')
+    if (tempLifeData) {
+      // 使用临时数据，并清除它
+      wx.removeStorageSync('tempLifeData')
+      
       this.setData({
-        remainingTimeDisplay: lifeData.remainingTimeDisplay
+        remainingTimeDisplay: tempLifeData.timeDisplay || {
+          primary: '数据加载中',
+          secondary: '',
+          detail: ''
+        }
+      })
+      
+      // 从评估数据计算剩余年数（这里需要基于评估年龄计算）
+      const estimatedAge = tempLifeData.estimatedAge || 80
+      const userData = wx.getStorageSync('userBasicData')
+      const currentAge = userData ? parseInt(userData.age) : 30
+      const yearsLeft = Math.max(0, estimatedAge - currentAge)
+      
+      this.initializeCountdown(yearsLeft)
+      return
+    }
+    
+    const userData = wx.getStorageSync('userBasicData')
+    if (!userData) {
+      return
+    }
+    
+    let yearsLeft = 0
+    
+    // 检查是手动设置还是科学计算
+    if (userData.setupType === 'manual' && userData.manualTime) {
+      // 手动设置的数据
+
+      yearsLeft = userData.manualTime.totalYears
+    } else if (userData.age) {
+      // 科学计算的数据
+
+      try {
+        const lifeData = lifeCalculator.calculate(userData)
+        const age = parseInt(userData.age)
+        const estimatedAge = lifeData.estimatedAge
+        yearsLeft = estimatedAge - age
+      } catch (error) {
+        console.error('科学计算失败:', error)
+        // 如果计算失败，给一个默认值
+        yearsLeft = 50
+      }
+    } else {
+      yearsLeft = 50
+    }
+    
+    this.initializeCountdown(yearsLeft)
+  },
+
+  // 初始化倒计时（统一的初始化逻辑）
+  initializeCountdown(yearsLeft) {
+    // 计算总的健康收益
+    const history = wx.getStorageSync('activityHistory') || []
+    let totalBenefit = 0
+    history.forEach(activity => {
+      if (activity.benefitValue) {
+        totalBenefit += activity.benefitValue
+      }
+    })
+      
+    // 计算倒计时结束时间（包含健康收益）
+    const now = new Date()
+    const totalYearsLeft = yearsLeft + totalBenefit
+    const endTime = new Date(now.getTime() + (totalYearsLeft * 365.25 * 24 * 60 * 60 * 1000))
+    this.endTime = endTime.getTime()
+      
+    // 立即更新一次倒计时
+    this.updateCountdown()
+      
+    // 生成时间显示（如果还没有的话）
+    if (!this.data.remainingTimeDisplay.primary) {
+      const timeConverter = require('../../utils/time-converter.js')
+      const timeDisplay = timeConverter.getCoolTimeDisplay(yearsLeft)
+      this.setData({
+        remainingTimeDisplay: {
+          primary: timeDisplay.primary,
+          secondary: timeDisplay.secondary,
+          detail: timeDisplay.detail
+        }
       })
     }
+      
+    // 启动倒计时
+    this.startCountdown()
+  },
+  
+  onHide() {
+    // 停止倒计时
+    this.stopCountdown()
+  },
+  
+  onUnload() {
+    // 清理定时器
+    this.stopCountdown()
+  },
+  
+  // 启动倒计时
+  startCountdown() {
+    // 清除之前的定时器
+    if (this.countdownTimer) {
+      clearInterval(this.countdownTimer)
+    }
+    
+    // 每秒更新一次
+    this.countdownTimer = setInterval(() => {
+      this.updateCountdown()
+    }, 1000)
+  },
+  
+  // 停止倒计时
+  stopCountdown() {
+    if (this.countdownTimer) {
+      clearInterval(this.countdownTimer)
+      this.countdownTimer = null
+    }
+  },
+  
+  // 更新倒计时显示
+  updateCountdown() {
+    if (!this.endTime) {
+      return
+    }
+    
+    const now = new Date().getTime()
+    const remaining = this.endTime - now
+    
+    if (remaining <= 0) {
+      this.setData({
+        countdown: { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 }
+      })
+      this.stopCountdown()
+      return
+    }
+    
+    // 计算剩余时间
+    const years = Math.floor(remaining / (365.25 * 24 * 60 * 60 * 1000))
+    const months = Math.floor((remaining % (365.25 * 24 * 60 * 60 * 1000)) / (30.44 * 24 * 60 * 60 * 1000))
+    const days = Math.floor((remaining % (30.44 * 24 * 60 * 60 * 1000)) / (24 * 60 * 60 * 1000))
+    const hours = Math.floor((remaining % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000))
+    const minutes = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000))
+    const seconds = Math.floor((remaining % (60 * 1000)) / 1000)
+    
+    this.setData({
+      countdown: { years, months, days, hours, minutes, seconds }
+    })
   },
 
   // 加载活动历史
@@ -344,9 +555,14 @@ Page({
 
   // 打开统计页面
   openStats() {
-    wx.showToast({
-      title: '统计功能开发中',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/activity-history/activity-history',
+      success: () => {
+        wx.showToast({
+          title: '查看活动统计',
+          icon: 'success'
+        })
+      }
     })
   },
 

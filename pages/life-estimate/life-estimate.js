@@ -115,11 +115,11 @@ Page({
     if (backupData && !currentData) {
       // 恢复备份数据
       wx.setStorageSync('userBasicData', backupData)
-      console.log('📦 从备份恢复数据')
+
     } else if (currentData) {
       // 创建备份
       wx.setStorageSync('userBasicDataBackup', currentData)
-      console.log('📦 创建数据备份')
+
     }
   },
 
@@ -139,8 +139,18 @@ Page({
       resultDescription: this.data.resultDescription
     }
     
-    wx.navigateTo({
-      url: `/pages/life-improve/life-improve?lifeData=${encodeURIComponent(JSON.stringify(lifeData))}`
+    // 先保存lifeData到storage，然后跳转
+    wx.setStorageSync('tempLifeData', lifeData)
+    
+    wx.switchTab({
+      url: '/pages/life-improve/life-improve',
+      success: () => {
+        wx.showToast({
+          title: '评估完成！',
+          icon: 'success',
+          duration: 1500
+        })
+      }
     })
   },
 

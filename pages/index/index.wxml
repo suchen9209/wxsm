@@ -1,17 +1,157 @@
-<!--index.wxml-->
+<!-- 健康管理助手首页 -->
 <view class="container">
-  <view class="userinfo">
-    <block wx:if="{{!hasUserInfo && canIUse}}">
-      <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-      <button wx:elif="{{canIUse}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo"> 获取头像昵称 </button>
-      <view wx:else> 请使用1.4.4及以上版本基础库 </view>
-    </block>
-    <block wx:else>
-      <image class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-      <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-    </block>
+  
+  <!-- 新用户选择界面 -->
+  <view class="welcome-section" wx:if="{{!hasUserData}}">
+    <view class="welcome-header">
+      <text class="welcome-title">🌟 健康管理助手</text>
+      <text class="welcome-subtitle">科学管理健康，延长美好人生</text>
+    </view>
+    
+    <!-- 产品介绍 -->
+    <view class="product-intro">
+      <view class="intro-card">
+        <view class="intro-header">
+          <text class="intro-title">🎯 应用介绍</text>
+        </view>
+        <view class="intro-content">
+          <view class="intro-text">
+            健康管理助手是一款基于科学数据的生活质量管理工具，帮助用户：
+          </view>
+          <view class="feature-list">
+            <view class="feature-item">
+              <text class="feature-icon">📊</text>
+              <text class="feature-text">科学评估健康状况和预期寿命</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-icon">⚡</text>
+              <text class="feature-text">通过健康活动延长生活时间</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-icon">📈</text>
+              <text class="feature-text">记录和跟踪健康改善进程</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-icon">🎯</text>
+              <text class="feature-text">提供个性化健康建议和提醒</text>
+            </view>
+          </view>
+          <view class="data-source">
+            <text class="source-text">基于中国2020年人口统计数据和国际健康研究</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="setup-options">
+      <text class="setup-title">请选择设置方式</text>
+      
+      <view class="option-card" bindtap="showManualSetup">
+        <view class="option-icon">⏰</view>
+        <view class="option-content">
+          <view class="option-name">自己设置剩余时间</view>
+          <view class="option-desc">快速输入您心目中的剩余寿命时间</view>
+        </view>
+        <view class="option-arrow">></view>
+      </view>
+      
+      <view class="option-card" bindtap="goToScientificCalculation">
+        <view class="option-icon">🧮</view>
+        <view class="option-content">
+          <view class="option-name">科学计算（推荐）</view>
+          <view class="option-desc">基于科学数据和个人信息精准计算</view>
+        </view>
+        <view class="option-arrow">></view>
+      </view>
+    </view>
   </view>
-  <view class="usermotto">
-    <text class="user-motto">{{motto}}</text>
+
+  <!-- 手动设置界面 -->
+  <view class="manual-setup" wx:if="{{showingManualSetup}}">
+    <view class="setup-header">
+      <text class="setup-title">⏰ 手动设置剩余时间</text>
+      <text class="setup-subtitle">请输入您认为的剩余寿命时间</text>
+    </view>
+    
+    <view class="time-inputs">
+      <view class="input-group">
+        <text class="input-label">年</text>
+        <input class="time-input" type="number" placeholder="例如：50" value="{{manualTime.years}}" bindinput="onYearsInput" />
+      </view>
+      
+      <view class="input-group">
+        <text class="input-label">月</text>
+        <input class="time-input" type="number" placeholder="例如：6" value="{{manualTime.months}}" bindinput="onMonthsInput" />
+      </view>
+      
+      <view class="input-group">
+        <text class="input-label">天</text>
+        <input class="time-input" type="number" placeholder="例如：15" value="{{manualTime.days}}" bindinput="onDaysInput" />
+      </view>
+    </view>
+    
+    <view class="preview-section">
+      <text class="preview-title">预览</text>
+      <text class="preview-time">{{previewText}}</text>
+    </view>
+    
+    <view class="setup-actions">
+      <button class="action-btn secondary" bindtap="backToOptions">返回</button>
+      <button class="action-btn primary" bindtap="confirmManualSetup" disabled="{{!isValidTime}}">确认设置</button>
+    </view>
+  </view>
+
+  <!-- 已有数据的正常首页 -->
+  <view class="main-homepage" wx:if="{{hasUserData}}">
+    <!-- 应用标题 -->
+    <view class="header">
+      <text class="app-title">🌟 健康管理助手</text>
+      <text class="app-subtitle">科学管理健康，延长美好人生</text>
+    </view>
+
+    <!-- 简化的产品说明 -->
+    <view class="app-description">
+      <text class="description-text">
+        基于科学数据的健康管理工具，通过记录健康活动帮助您改善生活质量，延长生命时间
+      </text>
+    </view>
+
+    <!-- 功能卡片 -->
+    <view class="feature-cards">
+      <view class="feature-card" bindtap="goToImprove">
+        <view class="card-icon">⚡</view>
+        <view class="card-title">健康提升</view>
+        <view class="card-desc">通过健康活动提升生活质量</view>
+      </view>
+
+      <view class="feature-card" bindtap="goToEstimate">
+        <view class="card-icon">🌌</view>
+        <view class="card-title">重新评估</view>
+        <view class="card-desc">更新您的健康评估数据</view>
+      </view>
+
+      <view class="feature-card" bindtap="goToHistory">
+        <view class="card-icon">📊</view>
+        <view class="card-title">活动记录</view>
+        <view class="card-desc">查看您的健康活动历史记录</view>
+      </view>
+
+      <view class="feature-card" bindtap="goToSettings">
+        <view class="card-icon">⚙️</view>
+        <view class="card-title">设置</view>
+        <view class="card-desc">个性化设置和数据管理</view>
+      </view>
+    </view>
+
+    <!-- 快速进入 -->
+    <view class="quick-start">
+      <text class="start-title">快速进入</text>
+      <button class="start-btn" bindtap="goToImprove">开始健康活动</button>
+    </view>
+    
+    <!-- 重置数据 -->
+    <view class="reset-section">
+      <button class="reset-btn" bindtap="resetUserData">重新设置剩余时间</button>
+    </view>
   </view>
 </view>

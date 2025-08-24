@@ -176,20 +176,20 @@ async function callRealDeepSeekHealthAPI(activity, userInfo) {
 // 根据活动类型返回默认健康收益
 function getDefaultHealthBenefit(activity) {
   const activityBenefits = {
-    '跑步': { value: 0.0274, display: '10天' },
-    '游泳': { value: 0.0329, display: '12天' },
-    '健身': { value: 0.0411, display: '15天' },
-    '瑜伽': { value: 0.0137, display: '5天' },
-    '冥想': { value: 0.0082, display: '3天' },
-    '散步': { value: 0.0110, display: '4天' },
-    '骑行': { value: 0.0247, display: '9天' },
-    '爬山': { value: 0.0356, display: '13天' },
-    '读书': { value: 0.0055, display: '2天' },
-    '社交': { value: 0.0082, display: '3天' },
-    '睡眠': { value: 0.0192, display: '7天' },
-    '饮食': { value: 0.0110, display: '4天' },
-    '音乐': { value: 0.0027, display: '1天' },
-    '学习': { value: 0.0055, display: '2天' }
+    '跑步': { value: 0.000114, display: '1小时' },
+    '游泳': { value: 0.000137, display: '1.2小时' },
+    '健身': { value: 0.000171, display: '1.5小时' },
+    '瑜伽': { value: 0.000057, display: '30分钟' },
+    '冥想': { value: 0.000034, display: '20分钟' },
+    '散步': { value: 0.000046, display: '25分钟' },
+    '骑行': { value: 0.000103, display: '50分钟' },
+    '爬山': { value: 0.000148, display: '1.3小时' },
+    '读书': { value: 0.000023, display: '12分钟' },
+    '社交': { value: 0.000046, display: '25分钟' },
+    '睡眠': { value: 0.000057, display: '30分钟' },
+    '饮食': { value: 0.000046, display: '25分钟' },
+    '音乐': { value: 0.000023, display: '12分钟' },
+    '学习': { value: 0.000034, display: '18分钟' }
   }
   
   // 寻找匹配的活动
@@ -209,8 +209,8 @@ function getDefaultHealthBenefit(activity) {
   
   // 默认值
   return {
-    benefitValue: 0.0137,
-    benefitDisplay: "5天",
+    benefitValue: 0.000057,
+    benefitDisplay: "30分钟",
     explanation: "任何积极的健康活动都对身体有益，有助于提高生活质量和延长寿命。",
     suggestions: ["建议保持这种健康习惯", "可以尝试增加活动频率", "结合其他健康活动效果更佳"],
     frequency: "每周2-3次",
