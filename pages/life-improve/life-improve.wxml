@@ -1,160 +1,74 @@
-<!-- 健康提升页面 -->
+<!-- 健康提升页面 - 简化版 -->
 <view class="container">
-  <!-- 左侧功能按钮 -->
-  <view class="sidebar">
-    <view class="sidebar-item" bindtap="openSettings">
-      <text class="sidebar-icon">⚙️</text>
-      <text class="sidebar-label">设置</text>
-    </view>
-    <view class="sidebar-item" bindtap="openHistory">
-      <text class="sidebar-icon">📊</text>
-      <text class="sidebar-label">历史</text>
-    </view>
-    <view class="sidebar-item" bindtap="openStats">
-      <text class="sidebar-icon">📈</text>
-      <text class="sidebar-label">统计</text>
+  
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="page-title">⚡ 健康提升</text>
+    <text class="page-subtitle">记录健康活动，延长美好生活</text>
+  </view>
+
+
+
+  <!-- 数据未设置提示 -->
+  <view class="no-data-tip" wx:if="{{!hasUserData}}">
+    <text class="tip-icon">⚠️</text>
+    <text class="tip-text">请先在首页设置您的基础数据</text>
+    <button class="tip-btn" bindtap="goToIndex">去设置</button>
+  </view>
+
+  <!-- 倒计时显示 -->
+  <view class="countdown-section" wx:if="{{hasUserData}}">
+    <view class="countdown-card">
+      <text class="countdown-title">剩余时间</text>
+      <view class="countdown-display">
+        <view class="time-item">
+          <text class="time-value">{{countdown.years}}</text>
+          <text class="time-unit">年</text>
+        </view>
+        <view class="time-item">
+          <text class="time-value">{{countdown.months}}</text>
+          <text class="time-unit">月</text>
+        </view>
+        <view class="time-item">
+          <text class="time-value">{{countdown.days}}</text>
+          <text class="time-unit">天</text>
+        </view>
+        <view class="time-item">
+          <text class="time-value">{{countdown.hours}}</text>
+          <text class="time-unit">时</text>
+        </view>
+        <view class="time-item">
+          <text class="time-value">{{countdown.minutes}}</text>
+          <text class="time-unit">分</text>
+        </view>
+        <view class="time-item">
+          <text class="time-value">{{countdown.seconds}}</text>
+          <text class="time-unit">秒</text>
+        </view>
+      </view>
     </view>
   </view>
 
-  <!-- 主内容区域 -->
-  <view class="main-content">
-    
-    <!-- 剩余时间显示 -->
-    <view class="time-display">
-      <!-- 实时倒计时显示 -->
-      <view class="countdown-time">
-        <view class="countdown-row">
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.years}}</text>
-            <text class="countdown-unit">年</text>
-          </view>
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.months}}</text>
-            <text class="countdown-unit">月</text>
-          </view>
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.days}}</text>
-            <text class="countdown-unit">天</text>
-          </view>
-        </view>
-        <view class="countdown-row">
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.hours}}</text>
-            <text class="countdown-unit">时</text>
-          </view>
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.minutes}}</text>
-            <text class="countdown-unit">分</text>
-          </view>
-          <view class="countdown-item">
-            <text class="countdown-value">{{countdown.seconds}}</text>
-            <text class="countdown-unit">秒</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <!-- 健康收益显示 -->
-    <view class="benefit-display" wx:if="{{totalBenefit > 0}}">
-      <text class="benefit-label">已获得健康收益</text>
-      <text class="benefit-value">{{totalBenefitDisplay}}</text>
-    </view>
-
-    <!-- 快速活动选择 -->
-    <view class="quick-activities">
-      <text class="section-title">快速选择活动</text>
-      <view class="quick-grid">
-        <view class="quick-item" wx:for="{{quickActivities}}" wx:key="id" 
-              bindtap="selectQuickActivity" data-activity="{{item.name}}">
-          <text class="quick-icon">{{item.icon}}</text>
-          <text class="quick-name">{{item.name}}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 自定义活动输入 -->
-    <view class="custom-input">
-      <text class="section-title">自定义健康活动</text>
-      <view class="input-row">
-        <input class="activity-input" 
-               placeholder="输入您完成的健康活动..."
-               value="{{customActivity}}"
-               bindinput="onInputActivity"
-               confirm-type="done"
-               bindconfirm="analyzeActivity" />
-        <button class="analyze-btn" 
-                bindtap="analyzeActivity" 
-                disabled="{{analyzing || !customActivity}}"
-                loading="{{analyzing}}">
-          {{analyzing ? '分析中...' : '分析'}}
-        </button>
-      </view>
-    </view>
-
-    <!-- 分析结果 -->
-    <view class="analysis-result" wx:if="{{analysisResult}}">
-      <view class="result-header">
-        <text class="result-title">健康收益分析</text>
-        <text class="result-benefit">+{{analysisResult.benefitDisplay}}</text>
-      </view>
-      <text class="result-explanation">{{analysisResult.explanation}}</text>
-      
-      <view class="result-details">
-        <view class="detail-section">
-          <text class="detail-title">建议：</text>
-          <text class="detail-content">{{analysisResult.suggestions.join('、')}}</text>
-        </view>
-        <view class="detail-section">
-          <text class="detail-title">频率：</text>
-          <text class="detail-content">{{analysisResult.frequency}}</text>
-        </view>
-        <view class="detail-section">
-          <text class="detail-title">注意事项：</text>
-          <text class="detail-content">{{analysisResult.precautions.join('、')}}</text>
-        </view>
-      </view>
-
-      <button class="confirm-btn" bindtap="confirmActivity">
-        确认完成活动
-      </button>
-    </view>
-
-    <!-- 最近活动 -->
-    <view class="recent-activities" wx:if="{{recentActivities.length > 0}}">
-      <text class="section-title">最近活动</text>
-      <view class="recent-list">
-        <view class="recent-item" wx:for="{{recentActivities}}" wx:key="index">
-          <text class="recent-icon">🏃</text>
-          <view class="recent-content">
-            <text class="recent-name">{{item.activity}}</text>
-            <text class="recent-time">{{item.time}}</text>
-          </view>
-          <text class="recent-benefit">+{{item.benefitDisplay}}</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 健康活动推荐 -->
-    <view class="health-recommendations">
-      <text class="section-title">健康活动推荐</text>
-      <view class="recommendation-list">
-        <view class="recommendation-item" wx:for="{{healthActivities}}" wx:key="id">
-          <text class="rec-icon">{{item.icon}}</text>
-          <view class="rec-content">
-            <text class="rec-name">{{item.name}}</text>
-            <text class="rec-description">{{item.description}}</text>
-            <text class="rec-benefit">益处：{{item.benefit}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <!-- 底部导航 -->
-    <view class="bottom-nav">
-      <button class="nav-btn secondary" bindtap="goToEstimate">
-        返回评估
-      </button>
+  <!-- 健康活动列表 - 始终显示 -->
+  <view class="activities-section">
+    <view class="section-title">
+      <text class="title-text">健康活动</text>
+      <text class="title-desc">点击记录您的健康活动</text>
     </view>
     
+    <view class="activities-grid">
+      <view class="activity-item" wx:for="{{healthActivities}}" wx:key="id" bindtap="recordActivity" data-index="{{index}}">
+        <text class="activity-icon">{{item.icon}}</text>
+        <text class="activity-name">{{item.name}}</text>
+        <text class="activity-desc">{{item.description}}</text>
+        <text class="activity-benefit">{{item.benefit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 - 始终显示 -->
+  <view class="bottom-actions">
+    <button class="action-btn secondary" bindtap="viewHistory">查看历史</button>
+    <button class="action-btn primary" bindtap="openSettings">设置</button>
   </view>
 </view>

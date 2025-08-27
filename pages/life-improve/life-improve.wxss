@@ -1,791 +1,259 @@
-/* 单界面倒计时设计样式 */
+/* 健康提升页面样式 - 简化版 */
+
 .container {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  display: flex;
-  position: relative;
-}
-
-/* 左侧功能按钮 */
-.sidebar {
-  position: fixed;
-  left: 15rpx;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 12rpx;
-  z-index: 100;
-}
-
-.sidebar-item {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12rpx;
-  padding: 15rpx 10rpx;
-  text-align: center;
-  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-  cursor: pointer;
-  min-width: 70rpx;
-  border: 2rpx solid rgba(255, 255, 255, 0.3);
-}
-
-.sidebar-item:active {
-  transform: scale(0.95);
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
-}
-
-.sidebar-icon {
-  font-size: 32rpx;
-  display: block;
-  margin-bottom: 8rpx;
-}
-
-.sidebar-label {
-  font-size: 20rpx;
-  color: #333;
-  font-weight: 500;
-}
-
-/* 主内容区域 */
-.main-content {
-  margin-left: 80rpx;
-  margin-right: 80rpx;
-  padding: 15rpx 10rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 10rpx;
-  height: 100vh;
-  overflow: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  width: calc(100vw - 160rpx);
-  max-width: calc(100vw - 160rpx);
+  padding: 40rpx 30rpx;
   box-sizing: border-box;
 }
 
-/* 占卜按钮区域 */
-.divination-buttons {
-  position: fixed;
-  right: 15rpx;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 12rpx;
-  z-index: 100;
-}
-
-.divination-btn {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 12rpx;
-  padding: 15rpx 10rpx;
-  text-align: center;
-  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
-  cursor: pointer;
-  min-width: 70rpx;
-  border: 2rpx solid rgba(255, 255, 255, 0.3);
-}
-
-.divination-btn:active {
-  transform: scale(0.95);
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
-}
-
-.divination-icon {
-  font-size: 24rpx;
-  display: block;
-  margin-bottom: 6rpx;
-}
-
-.divination-name {
-  font-size: 20rpx;
-  font-weight: bold;
-  color: #333;
-  display: block;
-  margin-bottom: 3rpx;
-}
-
-.divination-desc {
-  font-size: 16rpx;
-  color: #666;
-  display: block;
-  line-height: 1.2;
-}
-
 /* 页面标题 */
-.page-header {
+.header {
   text-align: center;
   margin-bottom: 40rpx;
 }
 
+
+
 .page-title {
-  font-size: 42rpx;
+  font-size: 48rpx;
   font-weight: bold;
   color: white;
   display: block;
   margin-bottom: 15rpx;
   text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.4);
-  letter-spacing: 2rpx;
 }
 
 .page-subtitle {
-  font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 28rpx;
+  color: white;
   display: block;
   text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
-  font-weight: 500;
+  opacity: 0.9;
 }
 
-/* 核心倒计时区域 */
-.countdown-section {
-  margin-bottom: 10rpx;
-}
-
-/* 时间显示区域 */
-.time-display {
-  background: rgba(255, 255, 255, 0.98);
-  border-radius: 12rpx;
-  padding: 25rpx 20rpx;
-  margin-bottom: 15rpx;
+/* 数据未设置提示 */
+.no-data-tip {
+  background: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
   text-align: center;
-  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
-  border: 2rpx solid rgba(255, 255, 255, 0.6);
-  position: relative;
-  overflow: visible;
-  z-index: 10;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  margin-bottom: 30rpx;
 }
 
-/* 实时倒计时显示 */
-.countdown-time {
-  display: flex;
-  flex-direction: column;
-  gap: 15rpx;
-}
-
-.countdown-row {
-  display: flex;
-  justify-content: center;
-  gap: 20rpx;
-}
-
-.countdown-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 80rpx;
-  padding: 8rpx 4rpx;
-}
-
-.countdown-value {
-  font-size: 42rpx;
-  font-weight: bold;
-  color: #4a5fba;
+.tip-icon {
+  font-size: 64rpx;
   display: block;
-  margin-bottom: 6rpx;
-  text-shadow: 0 2rpx 4rpx rgba(74, 95, 186, 0.5);
-  animation: countdownPulse 2s infinite;
-  line-height: 1.2;
+  margin-bottom: 20rpx;
 }
 
-@keyframes countdownPulse {
-  0% { 
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% { 
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-  100% { 
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.countdown-unit {
-  font-size: 24rpx;
-  color: #333;
-  font-weight: 600;
-  margin-top: 4rpx;
-}
-
-.countdown-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
-  border-radius: 12rpx;
-  padding: 20rpx 15rpx;
-  text-align: center;
-  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
-  border: 2rpx solid rgba(255, 255, 255, 0.4);
-  position: relative;
-  overflow: hidden;
-}
-
-.countdown-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-  animation: shimmer 3s infinite;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.countdown-title {
-  font-size: 22rpx;
-  color: #666;
-  display: block;
-  margin-bottom: 10rpx;
-}
-
-.countdown-display {
-  margin-bottom: 15rpx;
-}
-
-.countdown-primary {
-  font-size: 42rpx;
-  font-weight: bold;
-  color: #667eea;
-  display: block;
-  margin-bottom: 4rpx;
-  text-shadow: 0 2rpx 4rpx rgba(102, 126, 234, 0.4);
-  animation: countdownPulse 2s infinite;
-  position: relative;
-  z-index: 1;
-}
-
-.countdown-secondary {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #764ba2;
-  display: block;
-  margin-bottom: 6rpx;
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.7; }
-  100% { opacity: 1; }
-}
-
-.countdown-detail {
+.tip-text {
   font-size: 28rpx;
-  color: #999;
-  display: block;
-  margin-bottom: 12rpx;
-}
-
-.countdown-desc {
-  font-size: 18rpx;
-  color: #999;
-  display: block;
-  margin-bottom: 8rpx;
-}
-
-.countdown-actions {
-  display: flex;
-  gap: 8rpx;
-  margin-top: 8rpx;
-  justify-content: center;
-}
-
-.manual-set-btn {
-  background: linear-gradient(135deg, #ffa726 0%, #ff7043 100%);
-  color: white;
-  border: none;
-  border-radius: 8rpx;
-  padding: 8rpx 15rpx;
-  font-size: 16rpx;
-  font-weight: bold;
-  box-shadow: 0 2rpx 8rpx rgba(255, 167, 38, 0.3);
-  flex: 1;
-}
-
-.clear-manual-btn {
-  background: linear-gradient(135deg, #bbb 0%, #999 100%);
-  color: white;
-  border: none;
-  border-radius: 8rpx;
-  padding: 8rpx 15rpx;
-  font-size: 16rpx;
-  font-weight: bold;
-  box-shadow: 0 2rpx 8rpx rgba(153, 153, 153, 0.3);
-  flex: 1;
-}
-
-/* 累计提升效果 */
-.total-benefit-section {
-  margin-bottom: 8rpx;
-}
-
-.total-benefit-card {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-  border-radius: 8rpx;
-  padding: 10rpx;
-  color: white;
-  text-align: center;
-  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.4);
-}
-
-.total-benefit-header {
-  margin-bottom: 15rpx;
-}
-
-.total-benefit-title {
-  font-size: 24rpx;
-  font-weight: bold;
-  display: block;
-  margin-bottom: 4rpx;
-}
-
-.total-benefit-count {
-  font-size: 20rpx;
-  opacity: 0.9;
-  display: block;
-}
-
-.total-benefit-value {
-  margin-bottom: 10rpx;
-}
-
-.total-benefit-number {
-  font-size: 48rpx;
-  font-weight: bold;
-  display: block;
-  margin-bottom: 5rpx;
-}
-
-.total-benefit-unit {
-  font-size: 24rpx;
-  opacity: 0.9;
-  display: block;
-}
-
-/* 快速活动选择 */
-.quick-actions-section {
-  margin-bottom: 8rpx;
-}
-
-.quick-actions-scroll {
-  width: 100%;
-  white-space: nowrap;
-}
-
-.quick-actions-container {
-  display: flex;
-  gap: 8rpx;
-  padding: 2rpx 0;
-  flex-wrap: wrap;
-}
-
-.quick-action-item {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8rpx;
-  padding: 10rpx 8rpx;
-  text-align: center;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  flex-shrink: 0;
-  min-width: 60rpx;
-  max-width: 100rpx;
-}
-
-.quick-action-item:active {
-  background: rgba(255, 255, 255, 1);
-  transform: scale(0.95);
-}
-
-.quick-action-icon {
-  font-size: 24rpx;
-  display: block;
-  margin-bottom: 3rpx;
-}
-
-.quick-action-name {
-  font-size: 16rpx;
   color: #333;
   display: block;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
 }
 
-/* 自定义活动输入 */
-.custom-input-section {
-  margin-bottom: 8rpx;
-}
-
-.input-group {
-  display: flex;
-  gap: 8rpx;
-  align-items: flex-end;
-}
-
-.activity-input {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.9);
-  border: none;
-  border-radius: 8rpx;
-  padding: 10rpx;
-  font-size: 20rpx;
-  min-height: 45rpx;
-  max-height: 55rpx;
-}
-
-.analyze-btn {
+.tip-btn {
   background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
   color: white;
   border: none;
-  border-radius: 8rpx;
-  padding: 10rpx 12rpx;
-  font-size: 18rpx;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
   font-weight: bold;
-  min-width: 60rpx;
-  height: 45rpx;
-  line-height: 24rpx;
 }
 
-.analyze-btn[disabled] {
-  background: rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.5);
+/* 倒计时区域 */
+.countdown-section {
+  margin-bottom: 40rpx;
 }
 
-/* 分析结果 */
-.analysis-result {
-  margin-bottom: 8rpx;
+.countdown-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  text-align: center;
 }
 
-.analysis-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 8rpx;
-  padding: 12rpx;
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  flex-wrap: wrap;
-}
-
-.analysis-header {
-  margin-bottom: 20rpx;
-}
-
-.analysis-title {
-  font-size: 20rpx;
+.countdown-title {
+  font-size: 32rpx;
   font-weight: bold;
   color: #333;
-  flex: 1;
-  min-width: 100rpx;
-  word-wrap: break-word;
-}
-
-.analysis-benefit {
-  font-size: 22rpx;
-  font-weight: bold;
-  color: #28a745;
-  margin: 0 6rpx;
-}
-
-.analysis-activity {
-  font-size: 26rpx;
-  color: #667eea;
   display: block;
-}
-
-.analysis-content {
   margin-bottom: 25rpx;
 }
 
-.benefit-display {
-  text-align: center;
-  margin-bottom: 15rpx;
-}
-
-.benefit-label {
-  font-size: 24rpx;
-  color: #666;
-  display: block;
-  margin-bottom: 5rpx;
-}
-
-.benefit-value {
-  font-size: 48rpx;
-  font-weight: bold;
-  color: #28a745;
-  display: block;
-}
-
-.explanation-text {
-  font-size: 26rpx;
-  color: #333;
-  line-height: 1.5;
-  display: block;
-}
-
-.save-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 8rpx;
-  padding: 8rpx 12rpx;
-  font-size: 18rpx;
-  font-weight: bold;
-  min-width: 50rpx;
-}
-
-/* 通用标题样式 */
-.section-title {
-  font-size: 24rpx;
-  font-weight: bold;
-  color: white;
-  display: block;
-  margin-bottom: 12rpx;
-  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
-}
-
-/* 快速活动选择 */
-.quick-activities {
-  margin-bottom: 15rpx;
-}
-
-.quick-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8rpx;
-}
-
-.quick-item {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8rpx;
-  padding: 10rpx 8rpx;
-  text-align: center;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  flex-shrink: 0;
-  min-width: 80rpx;
-  max-width: 120rpx;
-  flex: 1;
-}
-
-.quick-item:active {
-  background: rgba(255, 255, 255, 1);
-  transform: scale(0.95);
-}
-
-.quick-icon {
-  font-size: 24rpx;
-  display: block;
-  margin-bottom: 4rpx;
-}
-
-.quick-name {
-  font-size: 18rpx;
-  color: #333;
-  display: block;
-  font-weight: 500;
-}
-
-/* 自定义输入 */
-.custom-input {
-  margin-bottom: 15rpx;
-}
-
-.input-row {
-  display: flex;
-  gap: 8rpx;
-  align-items: flex-end;
-}
-
-/* 分析结果 */
-.result-header {
+.countdown-display {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.time-item {
+  flex: 1;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.time-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #667eea;
+  display: block;
+  line-height: 1;
+}
+
+.time-unit {
+  font-size: 22rpx;
+  color: #666;
+  display: block;
+  margin-top: 5rpx;
+}
+
+/* 活动区域 */
+.activities-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  margin-bottom: 25rpx;
+  text-align: center;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: white;
+  display: block;
+  margin-bottom: 10rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.title-desc {
+  font-size: 24rpx;
+  color: white;
+  display: block;
+  opacity: 0.9;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.activity-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 25rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.activity-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+}
+
+.activity-icon {
+  font-size: 48rpx;
+  display: block;
   margin-bottom: 15rpx;
 }
 
-.result-title {
-  font-size: 22rpx;
+.activity-name {
+  font-size: 28rpx;
   font-weight: bold;
   color: #333;
-}
-
-.result-benefit {
-  font-size: 24rpx;
-  font-weight: bold;
-  color: #28a745;
-}
-
-.result-explanation {
-  font-size: 20rpx;
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 15rpx;
-}
-
-.result-details {
-  margin-bottom: 20rpx;
-}
-
-.detail-section {
+  display: block;
   margin-bottom: 10rpx;
 }
 
-.detail-title {
-  font-size: 18rpx;
-  font-weight: bold;
-  color: #333;
-}
-
-.detail-content {
-  font-size: 18rpx;
+.activity-desc {
+  font-size: 22rpx;
   color: #666;
-  margin-left: 10rpx;
-}
-
-.confirm-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 8rpx;
-  padding: 12rpx 20rpx;
-  font-size: 20rpx;
-  font-weight: bold;
-  width: 100%;
-}
-
-/* 最近活动 */
-.recent-activities {
-  margin-bottom: 15rpx;
-}
-
-.recent-list {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8rpx;
-  overflow: hidden;
-}
-
-.recent-item {
-  display: flex;
-  align-items: center;
-  padding: 12rpx;
-  border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
-}
-
-.recent-item:last-child {
-  border-bottom: none;
-}
-
-.recent-icon {
-  font-size: 24rpx;
-  margin-right: 10rpx;
-  width: 30rpx;
-  text-align: center;
-}
-
-.recent-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2rpx;
-}
-
-.recent-name {
-  font-size: 20rpx;
-  color: #333;
-  font-weight: 500;
-}
-
-.recent-time {
-  font-size: 16rpx;
-  color: #999;
-}
-
-.recent-benefit {
-  font-size: 18rpx;
-  color: #28a745;
-  font-weight: bold;
-}
-
-/* 健康活动推荐 */
-.health-recommendations {
-  margin-bottom: 15rpx;
-}
-
-.recommendation-list {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8rpx;
-  overflow: hidden;
-}
-
-.recommendation-item {
-  display: flex;
-  align-items: flex-start;
-  padding: 12rpx;
-  border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
-}
-
-.recommendation-item:last-child {
-  border-bottom: none;
-}
-
-.rec-icon {
-  font-size: 24rpx;
-  margin-right: 10rpx;
-  width: 30rpx;
-  text-align: center;
-  margin-top: 2rpx;
-}
-
-.rec-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4rpx;
-}
-
-.rec-name {
-  font-size: 20rpx;
-  color: #333;
-  font-weight: bold;
-}
-
-.rec-description {
-  font-size: 18rpx;
-  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
   line-height: 1.4;
 }
 
-.rec-benefit {
-  font-size: 16rpx;
+.activity-benefit {
+  font-size: 20rpx;
   color: #28a745;
+  display: block;
   font-weight: 500;
 }
 
-/* 底部导航 */
-.bottom-nav {
-  margin-top: 20rpx;
-  padding: 15rpx 0;
-  text-align: center;
+/* 底部操作按钮 */
+.bottom-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  margin-top: 30rpx;
 }
 
-.nav-btn {
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-  color: white;
+.action-btn {
+  flex: 1;
   border: none;
-  border-radius: 8rpx;
-  padding: 12rpx 30rpx;
-  font-size: 20rpx;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
   font-weight: bold;
+  transition: all 0.3s ease;
+  text-align: center;
+  line-height: 1;
+  box-sizing: border-box;
+  min-height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.nav-btn.secondary {
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+.action-btn.primary {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  box-shadow: 0 8rpx 25rpx rgba(40, 167, 69, 0.4);
+}
+
+.action-btn.secondary {
+  background: white;
+  color: #666;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  border: 2rpx solid #e9ecef;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+/* 确保按钮文字不会换行 */
+.action-btn::after {
+  border: none;
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .countdown-display {
+    justify-content: center;
+  }
+  
+  .time-item {
+    min-width: 60rpx;
+  }
+  
+  .time-value {
+    font-size: 32rpx;
+  }
 }
